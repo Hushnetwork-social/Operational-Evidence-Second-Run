@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "second-production-like-run-readiness-fragment.v1",
+  "fragmentId": "RDY-FRAG-INTERNAL-AUDIT-95-FEAT-163-001",
+  "generatedAt": "2026-06-03T00:00:00Z",
+  "producerFeature": "FEAT-163",
+  "sourceId": "FEAT163-SECOND-PRODUCTION-LIKE-RUN-20260603-BASELINE",
+  "runId": "FEAT163-SECOND-RUN-20260603-001",
+  "dimensionId": "RDY-DIM-007",
+  "targetBlockerId": "RDY-BLOCK-INTERNAL_AUDIT_95_DIM007-001",
+  "status": "candidate",
+  "claimEffect": "Supports proposal-only internal audit 95 movement when promotion owner accepts FEAT-163 package evidence.",
+  "scoreEffect": {
+    "proposedScoreFrom": 8,
+    "proposedScoreTo": 10,
+    "generatedDiff": "RDY-DIM-007 8 -\u003E 10",
+    "directRegisterMutation": false,
+    "requiresLaterInternalAudit95PromotionPass": true
+  },
+  "packageRefs": [
+    "second-production-like-run-package.json",
+    "second-production-like-run-manifest.json",
+    "validation/feat154-baseline-currentness-summary.json",
+    "validation/deployment-proof-binding-summary.json",
+    "validation/monitoring-alerting-summary.json",
+    "validation/backup-restore-summary.json",
+    "validation/support-operator-handoff-summary.json",
+    "validation/security-support-freshness-summary.json",
+    "validation/incident-response-walkthrough-summary.json",
+    "validation/postmortem-summary.json",
+    "validation/no-secret-scan-result.json",
+    "restricted/restricted-evidence-index.schema-note.md"
+  ],
+  "evidenceHashes": {
+    "sourceSha256Hash": "ca024a1a7a3291763afe996aca78a3542cf4057734473be923e72dd723c67871",
+    "feat154ManifestSha256Hash": "62b2c9afb605bb6e0d26876629b7df122b7da566df37f536b4790a9398ecb410",
+    "readinessBaselineManifestSha256Hash": "7ba1ae3af7c4bab804045c1e85c7a35adab93f7d0a1d7f0ffe29564876c630c4"
+  },
+  "nonClaims": [
+    "direct_readiness_register_mutation",
+    "production_rollout_approval",
+    "public_state_certification",
+    "legal_sufficiency",
+    "external_audit_acceptance",
+    "restricted_payload_publication"
+  ]
+}

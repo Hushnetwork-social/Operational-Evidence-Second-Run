@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "second-production-like-run-downstream-handoff.v1",
+  "handoffId": "FEAT163-DOWNSTREAM-HANDOFF-20260603-001",
+  "generatedAt": "2026-06-03T00:00:00Z",
+  "producerFeature": "FEAT-163",
+  "sourceId": "FEAT163-SECOND-PRODUCTION-LIKE-RUN-20260603-BASELINE",
+  "runId": "FEAT163-SECOND-RUN-20260603-001",
+  "publicPackageRoot": "second-production-like-run/FEAT163-SECOND-RUN-20260603-001/",
+  "consumers": [
+    {
+      "consumerId": "FEAT-166",
+      "role": "governance_customer_handoff_audit_pack_input",
+      "refs": [
+        "readiness/second-production-like-run-readiness-fragment.json",
+        "readiness/second-production-like-run-score-proposal.json",
+        "second-production-like-run-manifest.json"
+      ]
+    },
+    {
+      "consumerId": "internal_audit_95_promotion_owner",
+      "role": "proposal_review_and_register_application_owner",
+      "refs": [
+        "readiness/second-production-like-run-readiness-fragment.json",
+        "readiness/second-production-like-run-score-proposal.json",
+        "second-production-like-run-manifest.json"
+      ]
+    }
+  ],
+  "scoreProposal": {
+    "dimensionId": "RDY-DIM-007",
+    "proposedScoreFrom": 8,
+    "proposedScoreTo": 10,
+    "directRegisterMutation": false,
+    "promotionOwnerAppliesRegisterChange": true
+  },
+  "refreshCadence": "Refresh before any later release, material operational profile change, or stale FEAT-134/143/144/161/162 upstream ref.",
+  "residualRisks": [
+    "proposal_only_until_promotion_owner_applies_register_change",
+    "restricted_payloads_require_private_reviewer_access",
+    "public_package_does_not_establish_external_audit_acceptance"
+  ],
+  "nonClaims": [
+    "direct_readiness_register_mutation",
+    "production_rollout_approval",
+    "public_state_certification",
+    "legal_sufficiency",
+    "external_audit_acceptance",
+    "restricted_payload_publication"
+  ]
+}

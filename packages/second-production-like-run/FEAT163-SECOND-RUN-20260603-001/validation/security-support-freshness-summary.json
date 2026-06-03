@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "second-production-like-run-security-support-freshness-summary.v1",
+  "generatedAt": "2026-06-03T00:00:00Z",
+  "gate": "securitySupportFreshness",
+  "status": "accepted",
+  "resultCode": "FEAT163_SECURITY_SUPPORT_FRESHNESS_ACCEPTED",
+  "publicSummaryRef": "validation/security-support-freshness-summary.json",
+  "signoffRoles": [
+    "security_owner",
+    "dependency_reviewer"
+  ],
+  "restrictedEvidenceRefs": [],
+  "details": {
+    "status": "accepted",
+    "resultCode": "FEAT163_SECURITY_SUPPORT_FRESHNESS_ACCEPTED",
+    "publicSummaryRef": "validation/security-support-freshness-summary.json",
+    "feat134Currentness": "current",
+    "freshnessCheckedAt": "2026-06-03T00:00:00Z",
+    "maxAgeDays": 30,
+    "restrictedEvidenceRefs": [],
+    "signoffRoles": [
+      "security_owner",
+      "dependency_reviewer"
+    ]
+  },
+  "payloadPublished": false
+}

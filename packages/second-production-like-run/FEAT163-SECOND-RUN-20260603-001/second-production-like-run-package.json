@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "second-production-like-run-package.v1",
+  "packageId": "FEAT163-SECOND-PRODUCTION-LIKE-RUN-PACKAGE-20260603-001",
+  "featureId": "FEAT-163",
+  "runId": "FEAT163-SECOND-RUN-20260603-001",
+  "generatedAt": "2026-06-03T00:00:00Z",
+  "status": "draft",
+  "canonicalizationVersion": "second-production-like-run-canonical-json.v1",
+  "sourceId": "FEAT163-SECOND-PRODUCTION-LIKE-RUN-20260603-BASELINE",
+  "packageRoot": "second-production-like-run/FEAT163-SECOND-RUN-20260603-001",
+  "validationRefs": [
+    "validation/feat154-baseline-currentness-summary.json",
+    "validation/deployment-proof-binding-summary.json",
+    "validation/monitoring-alerting-summary.json",
+    "validation/backup-restore-summary.json",
+    "validation/support-operator-handoff-summary.json",
+    "validation/security-support-freshness-summary.json",
+    "validation/incident-response-walkthrough-summary.json",
+    "validation/postmortem-summary.json",
+    "validation/no-secret-scan-result.json"
+  ],
+  "readinessRefs": [
+    "readiness/second-production-like-run-readiness-fragment.json",
+    "readiness/second-production-like-run-score-proposal.json"
+  ],
+  "handoffRefs": [
+    "handoff/second-production-like-run-downstream-handoff.json"
+  ],
+  "restrictedRefs": [
+    "restricted/restricted-evidence-index.schema-note.md"
+  ],
+  "artifactCount": 16,
+  "manifestRef": "second-production-like-run-manifest.json",
+  "artifactHashes": [
+    {
+      "path": "README.md",
+      "sha256Hash": "22fd6f462705c7e9a47d15ca9016302588fe2b3ce9c7f31c8006cecb88e0b815"
+    },
+    {
+      "path": "validation/feat154-baseline-currentness-summary.json",
+      "sha256Hash": "96ff96f055f4135ad7e4a7d93249a037adb85074373d95a99c6351d09d4a137b"
+    },
+    {
+      "path": "validation/deployment-proof-binding-summary.json",
+      "sha256Hash": "da721296545f6e34c873e8c3ca85da2b62a6880df74ef1782c3bd07c83e3d71a"
+    },
+    {
+      "path": "validation/monitoring-alerting-summary.json",
+      "sha256Hash": "bcd96c204a123648bc43b4d009c6b23ffd6d2f3005d9cbffbba479e3f021003a"
+    },
+    {
+      "path": "validation/backup-restore-summary.json",
+      "sha256Hash": "48140280022e0efe2ee3e815aa1e0f6d8e0a0a964b763e40f43373c4024c6e05"
+    },
+    {
+      "path": "validation/support-operator-handoff-summary.json",
+      "sha256Hash": "73d2aa146c3e7f9b848ad66925046f3079419f6d5618040acf3c1371dfe0d422"
+    },
+    {
+      "path": "validation/security-support-freshness-summary.json",
+      "sha256Hash": "e0906781f40deecc7e7ce908dec88d79d815732fcfcd429df314aedc8c9c26b6"
+    },
+    {
+      "path": "validation/incident-response-walkthrough-summary.json",
+      "sha256Hash": "ca44591c52d28544d2157519c79f9384e3d0b97377c14e22fecd5735a97c2614"
+    },
+    {
+      "path": "validation/postmortem-summary.json",
+      "sha256Hash": "923d7f5461f5480eb2e14d605bf299c4d62457d16bbcb4525647294db7cffed8"
+    },
+    {
+      "path": "readiness/second-production-like-run-readiness-fragment.json",
+      "sha256Hash": "6ad138d666ba420a98b0d2bc45c62e2402229adf7dc8603d93db7c073df5010a"
+    },
+    {
+      "path": "readiness/second-production-like-run-score-proposal.json",
+      "sha256Hash": "ae32701f7bf13ad636f30b559a45a4a638c2727c64dfe7328c1a271430d5d56f"
+    },
+    {
+      "path": "handoff/second-production-like-run-downstream-handoff.json",
+      "sha256Hash": "ca29f4bdb66c198a046ca8afab171c6a5af647b211782051ed5a95f2075b7046"
+    },
+    {
+      "path": "validation/no-secret-scan-result.json",
+      "sha256Hash": "7fd2b6703afdf4910dd3aaaf0b101669070adc9c88e268963bdefa777dfb3f45"
+    },
+    {
+      "path": "restricted/restricted-evidence-index.schema-note.md",
+      "sha256Hash": "92ddbbf07440c5df5cc17ee0ecff77a72dc23f47e0df78a9a123ddb607ef971e"
+    }
+  ],
+  "restrictedEvidence": {
+    "payloadPublished": false,
+    "restrictedEvidenceIndexRef": "restricted/restricted-evidence-index.schema-note.md",
+    "privatePathRef": "PrivateServer_ElectronicVoting/Operational-Evidence-Second-Run/FEAT163-SECOND-RUN-20260603-001/"
+  },
+  "nonClaims": [
+    "direct_readiness_register_mutation",
+    "production_rollout_approval",
+    "public_certification",
+    "restricted_payload_publication"
+  ]
+}

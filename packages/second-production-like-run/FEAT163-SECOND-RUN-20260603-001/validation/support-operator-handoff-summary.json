@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "second-production-like-run-support-operator-handoff-summary.v1",
+  "generatedAt": "2026-06-03T00:00:00Z",
+  "gate": "supportOperatorHandoff",
+  "status": "accepted",
+  "resultCode": "FEAT163_SUPPORT_OPERATOR_HANDOFF_ACCEPTED",
+  "publicSummaryRef": "validation/support-operator-handoff-summary.json",
+  "signoffRoles": [
+    "support_owner",
+    "operator_on_call_role"
+  ],
+  "restrictedEvidenceRefs": [
+    {
+      "refId": "FEAT163-SUPPORT-HANDOFF-REF",
+      "sha256Hash": "92d8506a811dc9328f323d50b75f610106a38d7df8b81f1e703c4ff6c84ba599",
+      "payloadPublished": false
+    }
+  ],
+  "details": {
+    "status": "accepted",
+    "resultCode": "FEAT163_SUPPORT_OPERATOR_HANDOFF_ACCEPTED",
+    "publicSummaryRef": "validation/support-operator-handoff-summary.json",
+    "supportCategories": [
+      "platform_operations",
+      "election_support",
+      "security_response"
+    ],
+    "escalationPathRefs": [
+      "FEAT163-ESCALATION-PATH-PUBLIC-REF"
+    ],
+    "privateIdentityPublished": false,
+    "restrictedEvidenceRefs": [
+      {
+        "refId": "FEAT163-SUPPORT-HANDOFF-REF",
+        "sha256Hash": "92d8506a811dc9328f323d50b75f610106a38d7df8b81f1e703c4ff6c84ba599",
+        "payloadPublished": false
+      }
+    ],
+    "signoffRoles": [
+      "support_owner",
+      "operator_on_call_role"
+    ]
+  },
+  "payloadPublished": false
+}

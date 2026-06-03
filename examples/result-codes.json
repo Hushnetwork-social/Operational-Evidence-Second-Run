@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "second-production-like-run-result-codes.v1",
+  "featureId": "FEAT-163",
+  "scoreProposal": {
+    "dimensionId": "RDY-DIM-007",
+    "allowedMovement": "8 -> 10",
+    "proposalOnly": true,
+    "directRegisterMutation": false
+  },
+  "gates": [
+    {
+      "gateId": "FEAT163-GATE-FEAT154-BASELINE-CURRENTNESS",
+      "acceptedCode": "FEAT163_BASELINE_CURRENTNESS_ACCEPTED",
+      "blockedCode": "FEAT163_BASELINE_CURRENTNESS_BLOCKED",
+      "degradedCode": "FEAT163_BASELINE_CURRENTNESS_DEGRADED",
+      "notApplicableCode": "FEAT163_BASELINE_CURRENTNESS_NOT_APPLICABLE",
+      "claimImpact": "FEAT-154 is baseline evidence only; reuse as the second run blocks the package.",
+      "scoreMovementEffect": "Required accepted gate for proposal-only RDY-DIM-007 8 -> 10."
+    },
+    {
+      "gateId": "FEAT163-GATE-RUNTIME-PROOF-BINDING",
+      "acceptedCode": "FEAT163_RUNTIME_PROOF_ACCEPTED",
+      "blockedCode": "FEAT163_RUNTIME_PROOF_BLOCKED",
+      "degradedCode": "FEAT163_RUNTIME_PROOF_DEGRADED",
+      "notApplicableCode": "FEAT163_RUNTIME_PROOF_NOT_APPLICABLE",
+      "claimImpact": "Current FEAT-143 and FEAT-144 proof refs are required when runtime claims are made.",
+      "scoreMovementEffect": "Required accepted gate for proposal-only RDY-DIM-007 8 -> 10."
+    },
+    {
+      "gateId": "FEAT163-GATE-MONITORING-ALERTING",
+      "acceptedCode": "FEAT163_MONITORING_ALERTING_ACCEPTED",
+      "blockedCode": "FEAT163_MONITORING_ALERTING_BLOCKED",
+      "degradedCode": "FEAT163_MONITORING_ALERTING_DEGRADED",
+      "notApplicableCode": "FEAT163_MONITORING_ALERTING_NOT_APPLICABLE",
+      "claimImpact": "Monitoring window and alert result codes must be present without raw telemetry.",
+      "scoreMovementEffect": "Required accepted gate for proposal-only RDY-DIM-007 8 -> 10."
+    },
+    {
+      "gateId": "FEAT163-GATE-BACKUP-RESTORE",
+      "acceptedCode": "FEAT163_BACKUP_RESTORE_ACCEPTED",
+      "blockedCode": "FEAT163_BACKUP_RESTORE_BLOCKED",
+      "degradedCode": "FEAT163_BACKUP_RESTORE_DEGRADED",
+      "notApplicableCode": "FEAT163_BACKUP_RESTORE_NOT_APPLICABLE",
+      "claimImpact": "Backup/restore proof must match the selected second-run profile.",
+      "scoreMovementEffect": "Required accepted gate for proposal-only RDY-DIM-007 8 -> 10."
+    },
+    {
+      "gateId": "FEAT163-GATE-SUPPORT-OPERATOR-HANDOFF",
+      "acceptedCode": "FEAT163_SUPPORT_OPERATOR_HANDOFF_ACCEPTED",
+      "blockedCode": "FEAT163_SUPPORT_OPERATOR_HANDOFF_BLOCKED",
+      "degradedCode": "FEAT163_SUPPORT_OPERATOR_HANDOFF_DEGRADED",
+      "notApplicableCode": "FEAT163_SUPPORT_OPERATOR_HANDOFF_NOT_APPLICABLE",
+      "claimImpact": "Support categories, operator roles, and escalation readiness must be summarized without identities.",
+      "scoreMovementEffect": "Required accepted gate for proposal-only RDY-DIM-007 8 -> 10."
+    },
+    {
+      "gateId": "FEAT163-GATE-SECURITY-SUPPORT-FRESHNESS",
+      "acceptedCode": "FEAT163_SECURITY_SUPPORT_FRESHNESS_ACCEPTED",
+      "blockedCode": "FEAT163_SECURITY_SUPPORT_FRESHNESS_BLOCKED",
+      "degradedCode": "FEAT163_SECURITY_SUPPORT_FRESHNESS_DEGRADED",
+      "notApplicableCode": "FEAT163_SECURITY_SUPPORT_FRESHNESS_NOT_APPLICABLE",
+      "claimImpact": "FEAT-134 security/support evidence must be current for the second run.",
+      "scoreMovementEffect": "Required accepted gate for proposal-only RDY-DIM-007 8 -> 10."
+    },
+    {
+      "gateId": "FEAT163-GATE-INCIDENT-RESPONSE-WALKTHROUGH",
+      "acceptedCode": "FEAT163_INCIDENT_RESPONSE_ACCEPTED",
+      "blockedCode": "FEAT163_INCIDENT_RESPONSE_BLOCKED",
+      "degradedCode": "FEAT163_INCIDENT_RESPONSE_DEGRADED",
+      "notApplicableCode": "FEAT163_INCIDENT_RESPONSE_NOT_APPLICABLE",
+      "claimImpact": "No-incident and simulated-incident walkthrough summaries are required.",
+      "scoreMovementEffect": "Required accepted gate for proposal-only RDY-DIM-007 8 -> 10."
+    },
+    {
+      "gateId": "FEAT163-GATE-POSTMORTEM",
+      "acceptedCode": "FEAT163_POSTMORTEM_ACCEPTED",
+      "blockedCode": "FEAT163_POSTMORTEM_BLOCKED",
+      "degradedCode": "FEAT163_POSTMORTEM_DEGRADED",
+      "notApplicableCode": "FEAT163_POSTMORTEM_NOT_APPLICABLE",
+      "claimImpact": "Postmortem status, findings categories, and follow-up refs must be public-safe.",
+      "scoreMovementEffect": "Required accepted gate for proposal-only RDY-DIM-007 8 -> 10."
+    },
+    {
+      "gateId": "FEAT163-GATE-NO-SECRET-SCAN",
+      "acceptedCode": "FEAT163_NO_SECRET_SCAN_ACCEPTED",
+      "blockedCode": "FEAT163_NO_SECRET_SCAN_BLOCKED",
+      "degradedCode": "FEAT163_NO_SECRET_SCAN_DEGRADED",
+      "notApplicableCode": "FEAT163_NO_SECRET_SCAN_NOT_APPLICABLE",
+      "claimImpact": "Public package must not contain restricted operational material.",
+      "scoreMovementEffect": "Required accepted gate for proposal-only RDY-DIM-007 8 -> 10."
+    }
+  ]
+}

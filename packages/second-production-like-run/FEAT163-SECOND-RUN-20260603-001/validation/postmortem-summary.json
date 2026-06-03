@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "second-production-like-run-postmortem-summary.v1",
+  "generatedAt": "2026-06-03T00:00:00Z",
+  "gate": "postmortem",
+  "status": "accepted",
+  "resultCode": "FEAT163_POSTMORTEM_ACCEPTED",
+  "publicSummaryRef": "validation/postmortem-summary.json",
+  "signoffRoles": [
+    "postmortem_owner",
+    "operations_owner"
+  ],
+  "restrictedEvidenceRefs": [
+    {
+      "refId": "FEAT163-POSTMORTEM-REF",
+      "sha256Hash": "1b2054536d9fbe36077cb23a88d4b9953953130edb84935509b5808cc82bd59c",
+      "payloadPublished": false
+    }
+  ],
+  "details": {
+    "status": "accepted",
+    "resultCode": "FEAT163_POSTMORTEM_ACCEPTED",
+    "publicSummaryRef": "validation/postmortem-summary.json",
+    "findingsCategories": [
+      "no_live_incident",
+      "walkthrough_actions_recorded",
+      "follow_up_refs_recorded"
+    ],
+    "followUpRefs": [
+      "FEAT163-POSTMORTEM-FOLLOWUP-PUBLIC-REF"
+    ],
+    "restrictedEvidenceRefs": [
+      {
+        "refId": "FEAT163-POSTMORTEM-REF",
+        "sha256Hash": "1b2054536d9fbe36077cb23a88d4b9953953130edb84935509b5808cc82bd59c",
+        "payloadPublished": false
+      }
+    ],
+    "signoffRoles": [
+      "postmortem_owner",
+      "operations_owner"
+    ]
+  },
+  "payloadPublished": false
+}

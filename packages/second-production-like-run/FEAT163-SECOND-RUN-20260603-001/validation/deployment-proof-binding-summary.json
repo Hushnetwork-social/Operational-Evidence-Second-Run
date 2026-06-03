@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "second-production-like-run-deployment-proof-binding-summary.v1",
+  "generatedAt": "2026-06-03T00:00:00Z",
+  "status": "accepted",
+  "resultCode": "FEAT163_RUNTIME_PROOF_ACCEPTED",
+  "runtimeBindingClassification": "no_new_runtime_binding_required_by_default",
+  "consumedRefs": [
+    {
+      "key": "feat143",
+      "ref": {
+        "featureId": "FEAT-143",
+        "status": "requires_current_runtime_binding_ref",
+        "publicRef": "runtime-deployment-proof-binding-ledger-ref",
+        "sha256Hash": "2f212db050ac1cb0fc07b33995212f4cbbf06f4589f6364623ed7bbf1435a0f2",
+        "requiredForScoreMovement": true
+      }
+    },
+    {
+      "key": "feat144",
+      "ref": {
+        "featureId": "FEAT-144",
+        "status": "requires_current_webclient_observed_proof_ref",
+        "publicRef": "hushwebclient-observed-proof-ref",
+        "sha256Hash": "6dfea47eb4220d7d2fa62a5e6215ed8dd8fc969ce02ff664d25f8593e32e27fc",
+        "requiredForScoreMovement": true
+      }
+    },
+    {
+      "key": "feat161",
+      "ref": {
+        "featureId": "FEAT-161",
+        "status": "consume_when_custody_profile_is_in_scope",
+        "publicRef": "Kms-Custody-Rehearsal public source currentness ref",
+        "commitHash": "96c845d9ebda9bc359bd2f44477d64c374ce844e",
+        "sha256Hash": "4c71eaa1236f9d770be22331e6302cb951be7232cf19ad7a5ddb111a90aa59e9",
+        "requiredForScoreMovement": false
+      }
+    },
+    {
+      "key": "feat162",
+      "ref": {
+        "featureId": "FEAT-162",
+        "status": "consume_when_deployment_variance_is_claimed",
+        "publicRef": "Deployment-Rollback-Rehearsal public source currentness ref",
+        "commitHash": "7fb8ad27c70be8ba58616df574d89b0197f783a8",
+        "sha256Hash": "d28a1a4dc94b0d029cea9a5e5ea301b7888b3510bce98820d7e560f31b9a3d3c",
+        "requiredForScoreMovement": false
+      }
+    }
+  ],
+  "claimImpact": "Current upstream refs are consumed as public-safe proof context for the second run."
+}

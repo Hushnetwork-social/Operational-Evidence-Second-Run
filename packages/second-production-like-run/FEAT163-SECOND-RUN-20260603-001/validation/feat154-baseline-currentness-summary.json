@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "second-production-like-run-feat154-baseline-currentness-summary.v1",
+  "generatedAt": "2026-06-03T00:00:00Z",
+  "status": "accepted",
+  "resultCode": "FEAT163_BASELINE_CURRENTNESS_ACCEPTED",
+  "baselineUse": "baseline_currentness_only",
+  "firstRunBaseline": {
+    "featureId": "FEAT-154",
+    "manifestId": "FEAT154-PRODUCTION-LIKE-OPERATIONAL-RUN-MANIFEST",
+    "sourceId": "FEAT154-PRODUCTION-LIKE-RUN-20260528-BASELINE",
+    "status": "accepted",
+    "generatedAt": "2026-05-28T18:37:53.9558114Z",
+    "artifactCount": 18,
+    "manifestSha256Hash": "62b2c9afb605bb6e0d26876629b7df122b7da566df37f536b4790a9398ecb410",
+    "baselineUse": "baseline_currentness_only"
+  },
+  "secondRunId": "FEAT163-SECOND-RUN-20260603-001",
+  "claimImpact": "FEAT-154 remains accepted first-run evidence and is not reused as the FEAT-163 second run."
+}

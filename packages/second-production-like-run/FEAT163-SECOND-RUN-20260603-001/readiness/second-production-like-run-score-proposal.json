@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "second-production-like-run-score-proposal.v1",
+  "generatedAt": "2026-06-03T00:00:00Z",
+  "producerFeature": "FEAT-163",
+  "promotionOwner": "later_internal_audit_95_promotion_pass",
+  "dimensionId": "RDY-DIM-007",
+  "fromScore": 8,
+  "toScore": 10,
+  "proposedScoreFrom": 8,
+  "proposedScoreTo": 10,
+  "generatedDiff": "RDY-DIM-007 8 -\u003E 10",
+  "proposalOnly": true,
+  "directRegisterMutation": false,
+  "blockedUnlessAllGatesPass": true,
+  "targetBlockerId": "RDY-BLOCK-INTERNAL_AUDIT_95_DIM007-001",
+  "score10Boundary": "Hush-owned internal-audit evidence only; no external audit acceptance is claimed.",
+  "staleScoreMovementRejected": "RDY-DIM-007 6 -\u003E 8 belongs to accepted FEAT-154 first-run evidence.",
+  "nonClaims": [
+    "direct_readiness_register_mutation",
+    "production_rollout_approval",
+    "public_state_certification",
+    "legal_sufficiency",
+    "external_audit_acceptance",
+    "restricted_payload_publication"
+  ]
+}

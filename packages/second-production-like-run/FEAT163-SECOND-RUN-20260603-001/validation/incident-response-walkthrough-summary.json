@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "second-production-like-run-incident-response-walkthrough-summary.v1",
+  "generatedAt": "2026-06-03T00:00:00Z",
+  "gate": "incidentResponseWalkthrough",
+  "status": "accepted",
+  "resultCode": "FEAT163_INCIDENT_RESPONSE_ACCEPTED",
+  "publicSummaryRef": "validation/incident-response-walkthrough-summary.json",
+  "signoffRoles": [
+    "incident_commander_role",
+    "operations_owner"
+  ],
+  "restrictedEvidenceRefs": [
+    {
+      "refId": "FEAT163-INCIDENT-WALKTHROUGH-REF",
+      "sha256Hash": "87a64d135e6210efb4cd308c517b12b80a3069750906ccb8969d7f5ae1c69a1b",
+      "payloadPublished": false
+    }
+  ],
+  "details": {
+    "status": "accepted",
+    "resultCode": "FEAT163_INCIDENT_RESPONSE_ACCEPTED",
+    "publicSummaryRef": "validation/incident-response-walkthrough-summary.json",
+    "noIncidentDeclaration": {
+      "monitoringWindowRef": "FEAT163-MONITORING-WINDOW-REF",
+      "incidentRegisterRef": "FEAT163-NO-INCIDENT-REGISTER-PUBLIC-REF",
+      "resultCode": "FEAT163_INCIDENT_RESPONSE_ACCEPTED"
+    },
+    "simulatedIncident": {
+      "reasonCode": "controlled_second_run_response_walkthrough",
+      "accountabilityRole": "incident_commander_role",
+      "timelineSummary": "public_safe_timeline_summary_ref",
+      "resultCode": "FEAT163_INCIDENT_RESPONSE_ACCEPTED",
+      "status": "accepted"
+    },
+    "restrictedEvidenceRefs": [
+      {
+        "refId": "FEAT163-INCIDENT-WALKTHROUGH-REF",
+        "sha256Hash": "87a64d135e6210efb4cd308c517b12b80a3069750906ccb8969d7f5ae1c69a1b",
+        "payloadPublished": false
+      }
+    ],
+    "signoffRoles": [
+      "incident_commander_role",
+      "operations_owner"
+    ]
+  },
+  "payloadPublished": false
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "second-production-like-run-monitoring-alerting-summary.v1",
+  "generatedAt": "2026-06-03T00:00:00Z",
+  "gate": "monitoringAlerting",
+  "status": "accepted",
+  "resultCode": "FEAT163_MONITORING_ALERTING_ACCEPTED",
+  "publicSummaryRef": "validation/monitoring-alerting-summary.json",
+  "signoffRoles": [
+    "operations_owner",
+    "monitoring_reviewer"
+  ],
+  "restrictedEvidenceRefs": [
+    {
+      "refId": "FEAT163-MONITORING-WINDOW-REF",
+      "sha256Hash": "2a5e24d3e40f1b3a3bb784f4c3754a94f5e21947674821eff2ce05b6270db1c9",
+      "payloadPublished": false
+    }
+  ],
+  "details": {
+    "status": "accepted",
+    "resultCode": "FEAT163_MONITORING_ALERTING_ACCEPTED",
+    "publicSummaryRef": "validation/monitoring-alerting-summary.json",
+    "windowStart": "2026-06-03T00:00:00Z",
+    "windowEnd": "2026-06-03T04:00:00Z",
+    "alertResultCodes": [
+      "FEAT163_MONITORING_ALERTING_ACCEPTED"
+    ],
+    "restrictedEvidenceRefs": [
+      {
+        "refId": "FEAT163-MONITORING-WINDOW-REF",
+        "sha256Hash": "2a5e24d3e40f1b3a3bb784f4c3754a94f5e21947674821eff2ce05b6270db1c9",
+        "payloadPublished": false
+      }
+    ],
+    "signoffRoles": [
+      "operations_owner",
+      "monitoring_reviewer"
+    ]
+  },
+  "payloadPublished": false
+}

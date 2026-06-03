@@ -1,0 +1,87 @@
+name: Public Package Validation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  public-package-validation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate public JSON and package hashes
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          Get-ChildItem -Recurse -Filter *.json | ForEach-Object {
+            Get-Content -Raw $_.FullName | ConvertFrom-Json | Out-Null
+            Write-Host "JSON OK $($_.FullName)"
+          }
+
+          $forbidden = @(
+            "password=",
+            "credential=",
+            "client_secret",
+            "aws_access_key",
+            "aws_secret",
+            "begin private key",
+            "arn:aws",
+            "account_id=",
+            "operator identity:",
+            "raw ci log",
+            "provider_account=",
+            "incident_payload_raw",
+            "private screenshot",
+            "voter_data=",
+            "kms_key=",
+            "kms_alias="
+          )
+
+          Get-ChildItem -Recurse -File |
+            Where-Object { $_.FullName -notmatch "\\.git([\\/]|$)" } |
+            Where-Object { $_.FullName -notmatch "[\\/]\\.github[\\/]workflows[\\/]" } |
+            ForEach-Object {
+              $text = Get-Content -Raw $_.FullName
+              $lower = $text.ToLowerInvariant()
+              foreach ($needle in $forbidden) {
+                if ($lower.Contains($needle)) {
+                  throw "$($_.FullName) contains forbidden public marker $needle"
+                }
+              }
+            }
+
+          $manifestPaths = @(Get-ChildItem -Path packages -Recurse -Filter second-production-like-run-manifest.json -ErrorAction SilentlyContinue)
+          if ($manifestPaths.Count -eq 0) {
+            throw "No second-production-like-run manifest found under packages/"
+          }
+
+          foreach ($manifestPath in $manifestPaths) {
+            $manifest = Get-Content -Raw $manifestPath.FullName | ConvertFrom-Json
+            if ($manifest.restrictedEvidence.payloadPublished -ne $false) {
+              throw "$($manifestPath.FullName) must record restrictedEvidence.payloadPublished=false"
+            }
+            if ($manifest.restrictedEvidence.publicManifestIncludesPayload -ne $false) {
+              throw "$($manifestPath.FullName) must record publicManifestIncludesPayload=false"
+            }
+
+            foreach ($artifact in $manifest.artifacts) {
+              $relative = ($artifact.path -split "/") -join [System.IO.Path]::DirectorySeparatorChar
+              $artifactPath = Join-Path $manifestPath.DirectoryName $relative
+              if (-not (Test-Path $artifactPath)) {
+                throw "Missing manifest artifact $($artifact.path)"
+              }
+
+              $content = Get-Content -Raw $artifactPath
+              $normalized = $content.Replace("`r`n", "`n")
+              $sha = [System.Security.Cryptography.SHA256]::Create()
+              $bytes = [System.Text.Encoding]::UTF8.GetBytes($normalized)
+              $observed = -join ($sha.ComputeHash($bytes) | ForEach-Object { $_.ToString("x2") })
+              if ($observed -ne $artifact.sha256Hash) {
+                throw "Hash mismatch for $($artifact.path): expected $($artifact.sha256Hash), observed $observed"
+              }
+            }
+          }

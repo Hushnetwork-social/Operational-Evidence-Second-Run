@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "second-production-like-run-backup-restore-summary.v1",
+  "generatedAt": "2026-06-03T00:00:00Z",
+  "gate": "backupRestore",
+  "status": "accepted",
+  "resultCode": "FEAT163_BACKUP_RESTORE_ACCEPTED",
+  "publicSummaryRef": "validation/backup-restore-summary.json",
+  "signoffRoles": [
+    "operations_owner",
+    "restore_reviewer"
+  ],
+  "restrictedEvidenceRefs": [
+    {
+      "refId": "FEAT163-BACKUP-RESTORE-REF",
+      "sha256Hash": "f5ac067c9d113a81ebd2690ea7228c76bc5e44a0e442fd7399f8037deca17aa7",
+      "payloadPublished": false
+    }
+  ],
+  "details": {
+    "status": "accepted",
+    "resultCode": "FEAT163_BACKUP_RESTORE_ACCEPTED",
+    "publicSummaryRef": "validation/backup-restore-summary.json",
+    "restoreEvidenceMode": "same_profile_current",
+    "profileCompatibility": "same_profile_current",
+    "restrictedEvidenceRefs": [
+      {
+        "refId": "FEAT163-BACKUP-RESTORE-REF",
+        "sha256Hash": "f5ac067c9d113a81ebd2690ea7228c76bc5e44a0e442fd7399f8037deca17aa7",
+        "payloadPublished": false
+      }
+    ],
+    "signoffRoles": [
+      "operations_owner",
+      "restore_reviewer"
+    ]
+  },
+  "payloadPublished": false
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "second-production-like-run-negative-fixtures.v1",
+  "featureId": "FEAT-163",
+  "baselineSourceRef": "../release-baseline/second-production-like-run-source.json",
+  "fixtures": [
+    {
+      "fixtureId": "reject-feat154-reused-as-second-run",
+      "expectedStatus": "blocked",
+      "expectedResultCode": "FEAT163_BASELINE_CURRENTNESS_BLOCKED",
+      "reason": "FEAT-154 may be referenced only as accepted first-run baseline evidence.",
+      "mutation": {
+        "path": "$.secondRunProfile.distinctFromFirstRun",
+        "value": false
+      },
+      "scoreMovementEffect": "blocks proposal-only RDY-DIM-007 8 -> 10"
+    },
+    {
+      "fixtureId": "reject-stale-feat134-currentness",
+      "expectedStatus": "blocked",
+      "expectedResultCode": "FEAT163_SECURITY_SUPPORT_FRESHNESS_BLOCKED",
+      "reason": "Security/support evidence must be current for the selected second-run window.",
+      "mutation": {
+        "path": "$.upstreamRefs.feat134.status",
+        "value": "stale"
+      },
+      "scoreMovementEffect": "blocks proposal-only RDY-DIM-007 8 -> 10"
+    },
+    {
+      "fixtureId": "reject-missing-monitoring-alerting",
+      "expectedStatus": "blocked",
+      "expectedResultCode": "FEAT163_MONITORING_ALERTING_BLOCKED",
+      "reason": "Monitoring and alerting evidence is a required gate.",
+      "mutation": {
+        "path": "$.evidenceGates.monitoringAlerting.status",
+        "value": "blocked"
+      },
+      "scoreMovementEffect": "blocks proposal-only RDY-DIM-007 8 -> 10"
+    },
+    {
+      "fixtureId": "reject-missing-backup-restore",
+      "expectedStatus": "blocked",
+      "expectedResultCode": "FEAT163_BACKUP_RESTORE_BLOCKED",
+      "reason": "Backup/restore evidence is a required gate.",
+      "mutation": {
+        "path": "$.evidenceGates.backupRestore.status",
+        "value": "blocked"
+      },
+      "scoreMovementEffect": "blocks proposal-only RDY-DIM-007 8 -> 10"
+    },
+    {
+      "fixtureId": "reject-missing-incident-response",
+      "expectedStatus": "blocked",
+      "expectedResultCode": "FEAT163_INCIDENT_RESPONSE_BLOCKED",
+      "reason": "No-incident and simulated-incident walkthrough summaries are required.",
+      "mutation": {
+        "path": "$.evidenceGates.incidentResponseWalkthrough.status",
+        "value": "blocked"
+      },
+      "scoreMovementEffect": "blocks proposal-only RDY-DIM-007 8 -> 10"
+    },
+    {
+      "fixtureId": "reject-missing-postmortem",
+      "expectedStatus": "blocked",
+      "expectedResultCode": "FEAT163_POSTMORTEM_BLOCKED",
+      "reason": "Postmortem status and follow-up category refs are required.",
+      "mutation": {
+        "path": "$.evidenceGates.postmortem.status",
+        "value": "blocked"
+      },
+      "scoreMovementEffect": "blocks proposal-only RDY-DIM-007 8 -> 10"
+    },
+    {
+      "fixtureId": "reject-private-material-placeholder",
+      "expectedStatus": "blocked",
+      "expectedResultCode": "FEAT163_NO_SECRET_SCAN_BLOCKED",
+      "reason": "Public outputs must not contain restricted material or unredacted private path strings.",
+      "mutation": {
+        "path": "$.evidenceGates.monitoringAlerting.rawLogPlaceholder",
+        "value": "<restricted-raw-log-redacted>"
+      },
+      "scoreMovementEffect": "blocks proposal-only RDY-DIM-007 8 -> 10"
+    },
+    {
+      "fixtureId": "reject-score-overclaim-direct-mutation",
+      "expectedStatus": "blocked",
+      "expectedResultCode": "FEAT163_SCORE_PROPOSAL_BLOCKED",
+      "reason": "FEAT-163 may only propose RDY-DIM-007 8 -> 10 and must not mutate the register directly.",
+      "mutation": {
+        "path": "$.scoreProposal.directRegisterMutation",
+        "value": true
+      },
+      "scoreMovementEffect": "blocks all score movement"
+    },
+    {
+      "fixtureId": "reject-score-overclaim-wrong-range",
+      "expectedStatus": "blocked",
+      "expectedResultCode": "FEAT163_SCORE_PROPOSAL_BLOCKED",
+      "reason": "RDY-DIM-007 6 -> 8 belongs to the accepted FEAT-154 first run, not FEAT-163.",
+      "mutation": {
+        "path": "$.scoreProposal.fromScore",
+        "value": 6
+      },
+      "scoreMovementEffect": "blocks all score movement"
+    }
+  ]
+}

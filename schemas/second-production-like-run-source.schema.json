@@ -1,0 +1,740 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Hushnetwork-social/Operational-Evidence-Second-Run/schemas/second-production-like-run-source.schema.json",
+  "title": "Second Production-Like Operational Run Source",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "featureId",
+    "sourceId",
+    "generatedAt",
+    "readinessBaseline",
+    "scoreProposal",
+    "firstRunBaseline",
+    "secondRunProfile",
+    "upstreamRefs",
+    "evidenceGates",
+    "operationalEvidence",
+    "restrictedEvidencePolicy",
+    "publicSafety"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "second-production-like-run-source.v1"
+    },
+    "featureId": {
+      "const": "FEAT-163"
+    },
+    "sourceId": {
+      "type": "string",
+      "pattern": "^FEAT163-[A-Z0-9-]+$"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "readinessBaseline": {
+      "$ref": "#/definitions/readinessBaseline"
+    },
+    "scoreProposal": {
+      "$ref": "#/definitions/scoreProposal"
+    },
+    "firstRunBaseline": {
+      "$ref": "#/definitions/firstRunBaseline"
+    },
+    "secondRunProfile": {
+      "$ref": "#/definitions/secondRunProfile"
+    },
+    "upstreamRefs": {
+      "$ref": "#/definitions/upstreamRefs"
+    },
+    "evidenceGates": {
+      "$ref": "#/definitions/evidenceGates"
+    },
+    "operationalEvidence": {
+      "$ref": "#/definitions/operationalEvidence"
+    },
+    "restrictedEvidencePolicy": {
+      "$ref": "#/definitions/restrictedEvidencePolicy"
+    },
+    "publicSafety": {
+      "$ref": "#/definitions/publicSafety"
+    }
+  },
+  "definitions": {
+    "hash64": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "commitHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "readinessBaseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "registerId",
+        "totalScore",
+        "registerManifestSha256Hash",
+        "scorecardSha256Hash",
+        "dimension"
+      ],
+      "properties": {
+        "registerId": {
+          "type": "string"
+        },
+        "totalScore": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "registerManifestSha256Hash": {
+          "$ref": "#/definitions/hash64"
+        },
+        "scorecardSha256Hash": {
+          "$ref": "#/definitions/hash64"
+        },
+        "dimension": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dimensionId",
+            "currentScore",
+            "targetScore",
+            "blockerId"
+          ],
+          "properties": {
+            "dimensionId": {
+              "const": "RDY-DIM-007"
+            },
+            "currentScore": {
+              "const": 8
+            },
+            "targetScore": {
+              "const": 10
+            },
+            "blockerId": {
+              "const": "RDY-BLOCK-INTERNAL_AUDIT_95_DIM007-001"
+            }
+          }
+        }
+      }
+    },
+    "scoreProposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimensionId",
+        "fromScore",
+        "toScore",
+        "proposalOnly",
+        "directRegisterMutation",
+        "blockedUnlessAllGatesPass"
+      ],
+      "properties": {
+        "dimensionId": {
+          "const": "RDY-DIM-007"
+        },
+        "fromScore": {
+          "const": 8
+        },
+        "toScore": {
+          "const": 10
+        },
+        "proposalOnly": {
+          "const": true
+        },
+        "directRegisterMutation": {
+          "const": false
+        },
+        "blockedUnlessAllGatesPass": {
+          "const": true
+        }
+      }
+    },
+    "firstRunBaseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "featureId",
+        "manifestId",
+        "sourceId",
+        "status",
+        "generatedAt",
+        "artifactCount",
+        "manifestSha256Hash",
+        "baselineUse"
+      ],
+      "properties": {
+        "featureId": {
+          "const": "FEAT-154"
+        },
+        "manifestId": {
+          "type": "string"
+        },
+        "sourceId": {
+          "type": "string"
+        },
+        "status": {
+          "const": "accepted"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "artifactCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "manifestSha256Hash": {
+          "$ref": "#/definitions/hash64"
+        },
+        "baselineUse": {
+          "const": "baseline_currentness_only"
+        }
+      }
+    },
+    "secondRunProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runId",
+        "runWindow",
+        "environmentProfile",
+        "dataScope",
+        "evidenceMode",
+        "distinctFromFirstRun",
+        "publicClaimBoundary"
+      ],
+      "properties": {
+        "runId": {
+          "type": "string",
+          "pattern": "^FEAT163-SECOND-RUN-[0-9]{8}-[0-9]{3}$"
+        },
+        "runWindow": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "plannedStart",
+            "plannedEnd",
+            "timeBasis"
+          ],
+          "properties": {
+            "plannedStart": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "plannedEnd": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "timeBasis": {
+              "type": "string"
+            }
+          }
+        },
+        "environmentProfile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataScope": {
+          "enum": [
+            "synthetic",
+            "non_confidential",
+            "synthetic_or_non_confidential"
+          ]
+        },
+        "evidenceMode": {
+          "const": "sanitized_public_fixture_with_restricted_refs"
+        },
+        "distinctFromFirstRun": {
+          "const": true
+        },
+        "publicClaimBoundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "upstreamRefs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "feat134",
+        "feat143",
+        "feat144",
+        "feat154",
+        "feat161",
+        "feat162"
+      ],
+      "properties": {
+        "feat134": {
+          "$ref": "#/definitions/upstreamRef"
+        },
+        "feat143": {
+          "$ref": "#/definitions/upstreamRef"
+        },
+        "feat144": {
+          "$ref": "#/definitions/upstreamRef"
+        },
+        "feat154": {
+          "$ref": "#/definitions/upstreamRef"
+        },
+        "feat161": {
+          "$ref": "#/definitions/upstreamRef"
+        },
+        "feat162": {
+          "$ref": "#/definitions/upstreamRef"
+        }
+      }
+    },
+    "upstreamRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "featureId",
+        "status",
+        "publicRef",
+        "requiredForScoreMovement"
+      ],
+      "properties": {
+        "featureId": {
+          "type": "string",
+          "pattern": "^FEAT-[0-9]{3}$"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publicRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commitHash": {
+          "$ref": "#/definitions/commitHash"
+        },
+        "sha256Hash": {
+          "$ref": "#/definitions/hash64"
+        },
+        "requiredForScoreMovement": {
+          "type": "boolean"
+        }
+      }
+    },
+    "evidenceGates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "feat154BaselineCurrentness",
+        "runtimeProofBinding",
+        "monitoringAlerting",
+        "backupRestore",
+        "supportOperatorHandoff",
+        "securitySupportFreshness",
+        "incidentResponseWalkthrough",
+        "postmortem",
+        "noSecretScan"
+      ],
+      "properties": {
+        "feat154BaselineCurrentness": {
+          "$ref": "#/definitions/evidenceGate"
+        },
+        "runtimeProofBinding": {
+          "$ref": "#/definitions/evidenceGate"
+        },
+        "monitoringAlerting": {
+          "$ref": "#/definitions/evidenceGate"
+        },
+        "backupRestore": {
+          "$ref": "#/definitions/evidenceGate"
+        },
+        "supportOperatorHandoff": {
+          "$ref": "#/definitions/evidenceGate"
+        },
+        "securitySupportFreshness": {
+          "$ref": "#/definitions/evidenceGate"
+        },
+        "incidentResponseWalkthrough": {
+          "$ref": "#/definitions/evidenceGate"
+        },
+        "postmortem": {
+          "$ref": "#/definitions/evidenceGate"
+        },
+        "noSecretScan": {
+          "$ref": "#/definitions/evidenceGate"
+        }
+      }
+    },
+    "evidenceGate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gateId",
+        "required",
+        "status",
+        "resultCode",
+        "claimImpact",
+        "scoreMovementEffect",
+        "publicSummaryRef",
+        "restrictedEvidenceRefId"
+      ],
+      "properties": {
+        "gateId": {
+          "type": "string",
+          "pattern": "^FEAT163-GATE-[A-Z0-9-]+$"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "accepted",
+            "blocked",
+            "degraded",
+            "not_applicable"
+          ]
+        },
+        "resultCode": {
+          "type": "string",
+          "pattern": "^FEAT163_[A-Z0-9_]+$"
+        },
+        "claimImpact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scoreMovementEffect": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publicSummaryRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "restrictedEvidenceRefId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "operationalEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "monitoringAlerting",
+        "backupRestore",
+        "supportOperatorHandoff",
+        "securitySupportFreshness",
+        "incidentResponseWalkthrough",
+        "postmortem",
+        "restrictedBoundary"
+      ],
+      "properties": {
+        "monitoringAlerting": {
+          "$ref": "#/definitions/operationalGateEvidence"
+        },
+        "backupRestore": {
+          "$ref": "#/definitions/operationalGateEvidence"
+        },
+        "supportOperatorHandoff": {
+          "$ref": "#/definitions/operationalGateEvidence"
+        },
+        "securitySupportFreshness": {
+          "$ref": "#/definitions/operationalGateEvidence"
+        },
+        "incidentResponseWalkthrough": {
+          "$ref": "#/definitions/operationalGateEvidence"
+        },
+        "postmortem": {
+          "$ref": "#/definitions/operationalGateEvidence"
+        },
+        "restrictedBoundary": {
+          "$ref": "#/definitions/operationalGateEvidence"
+        }
+      }
+    },
+    "operationalGateEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "resultCode",
+        "publicSummaryRef",
+        "restrictedEvidenceRefs",
+        "signoffRoles"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "accepted",
+            "blocked",
+            "degraded",
+            "not_applicable"
+          ]
+        },
+        "resultCode": {
+          "type": "string",
+          "pattern": "^FEAT163_[A-Z0-9_]+$"
+        },
+        "publicSummaryRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "restrictedEvidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/restrictedRef"
+          }
+        },
+        "signoffRoles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "windowStart": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "windowEnd": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "alertResultCodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^FEAT163_[A-Z0-9_]+$"
+          }
+        },
+        "restoreEvidenceMode": {
+          "enum": [
+            "run_specific",
+            "same_profile_current"
+          ]
+        },
+        "profileCompatibility": {
+          "enum": [
+            "run_specific",
+            "same_profile_current"
+          ]
+        },
+        "supportCategories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "escalationPathRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "privateIdentityPublished": {
+          "type": "boolean"
+        },
+        "feat134Currentness": {
+          "enum": [
+            "current",
+            "stale",
+            "refreshed"
+          ]
+        },
+        "freshnessCheckedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "maxAgeDays": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "noIncidentDeclaration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "monitoringWindowRef",
+            "incidentRegisterRef",
+            "resultCode"
+          ],
+          "properties": {
+            "monitoringWindowRef": {
+              "type": "string",
+              "minLength": 1
+            },
+            "incidentRegisterRef": {
+              "type": "string",
+              "minLength": 1
+            },
+            "resultCode": {
+              "type": "string",
+              "pattern": "^FEAT163_[A-Z0-9_]+$"
+            }
+          }
+        },
+        "simulatedIncident": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reasonCode",
+            "accountabilityRole",
+            "timelineSummary",
+            "resultCode",
+            "status"
+          ],
+          "properties": {
+            "reasonCode": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accountabilityRole": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timelineSummary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "resultCode": {
+              "type": "string",
+              "pattern": "^FEAT163_[A-Z0-9_]+$"
+            },
+            "status": {
+              "enum": [
+                "accepted",
+                "blocked",
+                "degraded"
+              ]
+            }
+          }
+        },
+        "findingsCategories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "followUpRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "payloadPublished": {
+          "type": "boolean"
+        },
+        "restrictedRefsOnly": {
+          "type": "boolean"
+        },
+        "scannerFamilies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "restrictedRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "refId",
+        "sha256Hash",
+        "payloadPublished"
+      ],
+      "properties": {
+        "refId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256Hash": {
+          "$ref": "#/definitions/hash64"
+        },
+        "payloadPublished": {
+          "const": false
+        }
+      }
+    },
+    "restrictedEvidencePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "payloadPublished",
+        "refId",
+        "allowedPublicFields",
+        "restrictedMaterialClasses"
+      ],
+      "properties": {
+        "payloadPublished": {
+          "const": false
+        },
+        "refId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allowedPublicFields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "restrictedMaterialClasses": {
+          "$ref": "#/definitions/materialClassList"
+        }
+      }
+    },
+    "publicSafety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "noSecretScanRequired",
+        "allowPrivatePathStrings",
+        "forbiddenMaterialClasses"
+      ],
+      "properties": {
+        "noSecretScanRequired": {
+          "const": true
+        },
+        "allowPrivatePathStrings": {
+          "const": false
+        },
+        "forbiddenMaterialClasses": {
+          "$ref": "#/definitions/materialClassList"
+        }
+      }
+    },
+    "materialClassList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "secret",
+          "credential",
+          "private_key",
+          "token",
+          "raw_log",
+          "private_url",
+          "provider_account_identifier",
+          "support_case_detail",
+          "operator_contact",
+          "incident_payload",
+          "vulnerability_detail",
+          "custody_payload",
+          "voter_data",
+          "restricted_reviewer_payload"
+        ]
+      },
+      "uniqueItems": true
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Hushnetwork-social/Operational-Evidence-Second-Run/schemas/second-production-like-run-package-manifest.schema.json",
+  "title": "Second Production-Like Operational Run Package Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "packageId",
+    "featureId",
+    "runId",
+    "sourceRef",
+    "generatedAt",
+    "status",
+    "artifacts",
+    "validationSummary",
+    "scoreProposal",
+    "restrictedEvidence"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "second-production-like-run-package-manifest.v1"
+    },
+    "packageId": {
+      "type": "string",
+      "pattern": "^FEAT163-SECOND-PRODUCTION-LIKE-RUN-PACKAGE-[A-Z0-9-]+$"
+    },
+    "featureId": {
+      "const": "FEAT-163"
+    },
+    "runId": {
+      "type": "string",
+      "pattern": "^FEAT163-SECOND-RUN-[0-9]{8}-[0-9]{3}$"
+    },
+    "sourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "sourceRepo",
+        "sourceBranch",
+        "sourceSha256Hash"
+      ],
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "pattern": "^FEAT163-[A-Z0-9-]+$"
+        },
+        "sourceRepo": {
+          "const": "https://github.com/Hushnetwork-social/Operational-Evidence-Second-Run"
+        },
+        "sourceBranch": {
+          "const": "main"
+        },
+        "sourceCommit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "sourceSha256Hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "accepted",
+        "blocked",
+        "degraded"
+      ]
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256Hash",
+          "mediaType",
+          "sizeBytes",
+          "visibility"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256Hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "mediaType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "visibility": {
+            "enum": [
+              "public",
+              "restricted_ref_only"
+            ]
+          }
+        }
+      }
+    },
+    "validationSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allRequiredGatesAccepted",
+        "resultCodes",
+        "noSecretScanStatus",
+        "publicOnlyReplayStatus"
+      ],
+      "properties": {
+        "allRequiredGatesAccepted": {
+          "type": "boolean"
+        },
+        "resultCodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^FEAT163_[A-Z0-9_]+$"
+          }
+        },
+        "noSecretScanStatus": {
+          "enum": [
+            "accepted",
+            "blocked"
+          ]
+        },
+        "publicOnlyReplayStatus": {
+          "enum": [
+            "accepted",
+            "blocked",
+            "not_run"
+          ]
+        }
+      }
+    },
+    "scoreProposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimensionId",
+        "fromScore",
+        "toScore",
+        "proposalOnly",
+        "directRegisterMutation"
+      ],
+      "properties": {
+        "dimensionId": {
+          "const": "RDY-DIM-007"
+        },
+        "fromScore": {
+          "const": 8
+        },
+        "toScore": {
+          "const": 10
+        },
+        "proposalOnly": {
+          "const": true
+        },
+        "directRegisterMutation": {
+          "const": false
+        }
+      }
+    },
+    "restrictedEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "payloadPublished",
+        "restrictedEvidenceRefId",
+        "restrictedEvidenceIndexRef",
+        "restrictedEvidenceIndexSha256Hash",
+        "privatePathRef",
+        "publicManifestIncludesPayload"
+      ],
+      "properties": {
+        "payloadPublished": {
+          "const": false
+        },
+        "restrictedEvidenceRefId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "restrictedEvidenceIndexRef": {
+          "const": "restricted/restricted-evidence-index.schema-note.md"
+        },
+        "restrictedEvidenceIndexSha256Hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "privatePathRef": {
+          "type": "string",
+          "pattern": "^PrivateServer_ElectronicVoting/Operational-Evidence-Second-Run/FEAT163-SECOND-RUN-[0-9]{8}-[0-9]{3}/$"
+        },
+        "publicManifestIncludesPayload": {
+          "const": false
+        }
+      }
+    }
+  }
+}

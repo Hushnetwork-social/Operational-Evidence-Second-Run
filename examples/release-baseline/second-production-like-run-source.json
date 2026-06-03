@@ -1,0 +1,386 @@
+{
+  "schemaVersion": "second-production-like-run-source.v1",
+  "featureId": "FEAT-163",
+  "sourceId": "FEAT163-SECOND-PRODUCTION-LIKE-RUN-20260603-BASELINE",
+  "generatedAt": "2026-06-03T00:00:00Z",
+  "readinessBaseline": {
+    "registerId": "RDY-REG-v0.1.7",
+    "totalScore": 80,
+    "registerManifestSha256Hash": "7ba1ae3af7c4bab804045c1e85c7a35adab93f7d0a1d7f0ffe29564876c630c4",
+    "scorecardSha256Hash": "4a45dff7ab2813e5152f9bf716638ed0af360e72661742c9ff606cc0e8389e79",
+    "dimension": {
+      "dimensionId": "RDY-DIM-007",
+      "currentScore": 8,
+      "targetScore": 10,
+      "blockerId": "RDY-BLOCK-INTERNAL_AUDIT_95_DIM007-001"
+    }
+  },
+  "scoreProposal": {
+    "dimensionId": "RDY-DIM-007",
+    "fromScore": 8,
+    "toScore": 10,
+    "proposalOnly": true,
+    "directRegisterMutation": false,
+    "blockedUnlessAllGatesPass": true
+  },
+  "firstRunBaseline": {
+    "featureId": "FEAT-154",
+    "manifestId": "FEAT154-PRODUCTION-LIKE-OPERATIONAL-RUN-MANIFEST",
+    "sourceId": "FEAT154-PRODUCTION-LIKE-RUN-20260528-BASELINE",
+    "status": "accepted",
+    "generatedAt": "2026-05-28T18:37:53.9558114Z",
+    "artifactCount": 18,
+    "manifestSha256Hash": "62b2c9afb605bb6e0d26876629b7df122b7da566df37f536b4790a9398ecb410",
+    "baselineUse": "baseline_currentness_only"
+  },
+  "secondRunProfile": {
+    "runId": "FEAT163-SECOND-RUN-20260603-001",
+    "runWindow": {
+      "plannedStart": "2026-06-03T00:00:00Z",
+      "plannedEnd": "2026-06-03T04:00:00Z",
+      "timeBasis": "planned_release_baseline_fixture"
+    },
+    "environmentProfile": "production_like_hush_managed_release_rehearsal",
+    "dataScope": "synthetic_or_non_confidential",
+    "evidenceMode": "sanitized_public_fixture_with_restricted_refs",
+    "distinctFromFirstRun": true,
+    "publicClaimBoundary": "Public material proves schemas, gates, result codes, hashes, and refs only; restricted evidence payloads remain outside this repository."
+  },
+  "upstreamRefs": {
+    "feat134": {
+      "featureId": "FEAT-134",
+      "status": "requires_currentness_check_at_package_time",
+      "publicRef": "security-support-readiness-currentness-ref",
+      "sha256Hash": "25485cc88d8674ff527b10b96b00ebe7d21038540910b77b2f4d4b8a48bc7716",
+      "requiredForScoreMovement": true
+    },
+    "feat143": {
+      "featureId": "FEAT-143",
+      "status": "requires_current_runtime_binding_ref",
+      "publicRef": "runtime-deployment-proof-binding-ledger-ref",
+      "sha256Hash": "2f212db050ac1cb0fc07b33995212f4cbbf06f4589f6364623ed7bbf1435a0f2",
+      "requiredForScoreMovement": true
+    },
+    "feat144": {
+      "featureId": "FEAT-144",
+      "status": "requires_current_webclient_observed_proof_ref",
+      "publicRef": "hushwebclient-observed-proof-ref",
+      "sha256Hash": "6dfea47eb4220d7d2fa62a5e6215ed8dd8fc969ce02ff664d25f8593e32e27fc",
+      "requiredForScoreMovement": true
+    },
+    "feat154": {
+      "featureId": "FEAT-154",
+      "status": "accepted_first_run_baseline_only",
+      "publicRef": "FEAT154-PRODUCTION-LIKE-OPERATIONAL-RUN-MANIFEST",
+      "sha256Hash": "62b2c9afb605bb6e0d26876629b7df122b7da566df37f536b4790a9398ecb410",
+      "requiredForScoreMovement": true
+    },
+    "feat161": {
+      "featureId": "FEAT-161",
+      "status": "consume_when_custody_profile_is_in_scope",
+      "publicRef": "Kms-Custody-Rehearsal public source currentness ref",
+      "commitHash": "96c845d9ebda9bc359bd2f44477d64c374ce844e",
+      "sha256Hash": "4c71eaa1236f9d770be22331e6302cb951be7232cf19ad7a5ddb111a90aa59e9",
+      "requiredForScoreMovement": false
+    },
+    "feat162": {
+      "featureId": "FEAT-162",
+      "status": "consume_when_deployment_variance_is_claimed",
+      "publicRef": "Deployment-Rollback-Rehearsal public source currentness ref",
+      "commitHash": "7fb8ad27c70be8ba58616df574d89b0197f783a8",
+      "sha256Hash": "d28a1a4dc94b0d029cea9a5e5ea301b7888b3510bce98820d7e560f31b9a3d3c",
+      "requiredForScoreMovement": false
+    }
+  },
+  "evidenceGates": {
+    "feat154BaselineCurrentness": {
+      "gateId": "FEAT163-GATE-FEAT154-BASELINE-CURRENTNESS",
+      "required": true,
+      "status": "pending",
+      "resultCode": "FEAT163_BASELINE_CURRENTNESS_PENDING",
+      "claimImpact": "Blocks if FEAT-154 is missing, stale, or reused as the second run.",
+      "scoreMovementEffect": "Blocks RDY-DIM-007 8 -> 10 until accepted.",
+      "publicSummaryRef": "validation/feat154-baseline-currentness-summary.json",
+      "restrictedEvidenceRefId": "none"
+    },
+    "runtimeProofBinding": {
+      "gateId": "FEAT163-GATE-RUNTIME-PROOF-BINDING",
+      "required": true,
+      "status": "pending",
+      "resultCode": "FEAT163_RUNTIME_PROOF_PENDING",
+      "claimImpact": "Blocks if current FEAT-143 and FEAT-144 proof refs cannot be consumed.",
+      "scoreMovementEffect": "Blocks RDY-DIM-007 8 -> 10 until accepted.",
+      "publicSummaryRef": "validation/deployment-proof-binding-summary.json",
+      "restrictedEvidenceRefId": "none"
+    },
+    "monitoringAlerting": {
+      "gateId": "FEAT163-GATE-MONITORING-ALERTING",
+      "required": true,
+      "status": "pending",
+      "resultCode": "FEAT163_MONITORING_ALERTING_PENDING",
+      "claimImpact": "Blocks if monitoring window and alert result codes are missing or blocked.",
+      "scoreMovementEffect": "Blocks RDY-DIM-007 8 -> 10 until accepted.",
+      "publicSummaryRef": "validation/monitoring-alerting-summary.json",
+      "restrictedEvidenceRefId": "FEAT163-RESTRICTED-EVIDENCE-INDEX-REF"
+    },
+    "backupRestore": {
+      "gateId": "FEAT163-GATE-BACKUP-RESTORE",
+      "required": true,
+      "status": "pending",
+      "resultCode": "FEAT163_BACKUP_RESTORE_PENDING",
+      "claimImpact": "Blocks if restore evidence is missing, stale, or profile-incompatible.",
+      "scoreMovementEffect": "Blocks RDY-DIM-007 8 -> 10 until accepted.",
+      "publicSummaryRef": "validation/backup-restore-summary.json",
+      "restrictedEvidenceRefId": "FEAT163-RESTRICTED-EVIDENCE-INDEX-REF"
+    },
+    "supportOperatorHandoff": {
+      "gateId": "FEAT163-GATE-SUPPORT-OPERATOR-HANDOFF",
+      "required": true,
+      "status": "pending",
+      "resultCode": "FEAT163_SUPPORT_OPERATOR_HANDOFF_PENDING",
+      "claimImpact": "Blocks if support handoff roles and escalation readiness are missing.",
+      "scoreMovementEffect": "Blocks RDY-DIM-007 8 -> 10 until accepted.",
+      "publicSummaryRef": "validation/support-operator-handoff-summary.json",
+      "restrictedEvidenceRefId": "FEAT163-RESTRICTED-EVIDENCE-INDEX-REF"
+    },
+    "securitySupportFreshness": {
+      "gateId": "FEAT163-GATE-SECURITY-SUPPORT-FRESHNESS",
+      "required": true,
+      "status": "pending",
+      "resultCode": "FEAT163_SECURITY_SUPPORT_FRESHNESS_PENDING",
+      "claimImpact": "Blocks if FEAT-134 evidence is stale for the selected run.",
+      "scoreMovementEffect": "Blocks RDY-DIM-007 8 -> 10 until accepted.",
+      "publicSummaryRef": "validation/security-support-freshness-summary.json",
+      "restrictedEvidenceRefId": "none"
+    },
+    "incidentResponseWalkthrough": {
+      "gateId": "FEAT163-GATE-INCIDENT-RESPONSE-WALKTHROUGH",
+      "required": true,
+      "status": "pending",
+      "resultCode": "FEAT163_INCIDENT_RESPONSE_PENDING",
+      "claimImpact": "Blocks if no-incident and simulated-incident walkthrough summaries are missing.",
+      "scoreMovementEffect": "Blocks RDY-DIM-007 8 -> 10 until accepted.",
+      "publicSummaryRef": "validation/incident-response-walkthrough-summary.json",
+      "restrictedEvidenceRefId": "FEAT163-RESTRICTED-EVIDENCE-INDEX-REF"
+    },
+    "postmortem": {
+      "gateId": "FEAT163-GATE-POSTMORTEM",
+      "required": true,
+      "status": "pending",
+      "resultCode": "FEAT163_POSTMORTEM_PENDING",
+      "claimImpact": "Blocks if postmortem status and follow-up categories are missing.",
+      "scoreMovementEffect": "Blocks RDY-DIM-007 8 -> 10 until accepted.",
+      "publicSummaryRef": "validation/postmortem-summary.json",
+      "restrictedEvidenceRefId": "FEAT163-RESTRICTED-EVIDENCE-INDEX-REF"
+    },
+    "noSecretScan": {
+      "gateId": "FEAT163-GATE-NO-SECRET-SCAN",
+      "required": true,
+      "status": "pending",
+      "resultCode": "FEAT163_NO_SECRET_SCAN_PENDING",
+      "claimImpact": "Blocks if public outputs contain restricted material.",
+      "scoreMovementEffect": "Blocks RDY-DIM-007 8 -> 10 until accepted.",
+      "publicSummaryRef": "validation/no-secret-scan-result.json",
+      "restrictedEvidenceRefId": "none"
+    }
+  },
+  "operationalEvidence": {
+    "monitoringAlerting": {
+      "status": "accepted",
+      "resultCode": "FEAT163_MONITORING_ALERTING_ACCEPTED",
+      "publicSummaryRef": "validation/monitoring-alerting-summary.json",
+      "windowStart": "2026-06-03T00:00:00Z",
+      "windowEnd": "2026-06-03T04:00:00Z",
+      "alertResultCodes": [
+        "FEAT163_MONITORING_ALERTING_ACCEPTED"
+      ],
+      "restrictedEvidenceRefs": [
+        {
+          "refId": "FEAT163-MONITORING-WINDOW-REF",
+          "sha256Hash": "2a5e24d3e40f1b3a3bb784f4c3754a94f5e21947674821eff2ce05b6270db1c9",
+          "payloadPublished": false
+        }
+      ],
+      "signoffRoles": [
+        "operations_owner",
+        "monitoring_reviewer"
+      ]
+    },
+    "backupRestore": {
+      "status": "accepted",
+      "resultCode": "FEAT163_BACKUP_RESTORE_ACCEPTED",
+      "publicSummaryRef": "validation/backup-restore-summary.json",
+      "restoreEvidenceMode": "same_profile_current",
+      "profileCompatibility": "same_profile_current",
+      "restrictedEvidenceRefs": [
+        {
+          "refId": "FEAT163-BACKUP-RESTORE-REF",
+          "sha256Hash": "f5ac067c9d113a81ebd2690ea7228c76bc5e44a0e442fd7399f8037deca17aa7",
+          "payloadPublished": false
+        }
+      ],
+      "signoffRoles": [
+        "operations_owner",
+        "restore_reviewer"
+      ]
+    },
+    "supportOperatorHandoff": {
+      "status": "accepted",
+      "resultCode": "FEAT163_SUPPORT_OPERATOR_HANDOFF_ACCEPTED",
+      "publicSummaryRef": "validation/support-operator-handoff-summary.json",
+      "supportCategories": [
+        "platform_operations",
+        "election_support",
+        "security_response"
+      ],
+      "escalationPathRefs": [
+        "FEAT163-ESCALATION-PATH-PUBLIC-REF"
+      ],
+      "privateIdentityPublished": false,
+      "restrictedEvidenceRefs": [
+        {
+          "refId": "FEAT163-SUPPORT-HANDOFF-REF",
+          "sha256Hash": "92d8506a811dc9328f323d50b75f610106a38d7df8b81f1e703c4ff6c84ba599",
+          "payloadPublished": false
+        }
+      ],
+      "signoffRoles": [
+        "support_owner",
+        "operator_on_call_role"
+      ]
+    },
+    "securitySupportFreshness": {
+      "status": "accepted",
+      "resultCode": "FEAT163_SECURITY_SUPPORT_FRESHNESS_ACCEPTED",
+      "publicSummaryRef": "validation/security-support-freshness-summary.json",
+      "feat134Currentness": "current",
+      "freshnessCheckedAt": "2026-06-03T00:00:00Z",
+      "maxAgeDays": 30,
+      "restrictedEvidenceRefs": [],
+      "signoffRoles": [
+        "security_owner",
+        "dependency_reviewer"
+      ]
+    },
+    "incidentResponseWalkthrough": {
+      "status": "accepted",
+      "resultCode": "FEAT163_INCIDENT_RESPONSE_ACCEPTED",
+      "publicSummaryRef": "validation/incident-response-walkthrough-summary.json",
+      "noIncidentDeclaration": {
+        "monitoringWindowRef": "FEAT163-MONITORING-WINDOW-REF",
+        "incidentRegisterRef": "FEAT163-NO-INCIDENT-REGISTER-PUBLIC-REF",
+        "resultCode": "FEAT163_INCIDENT_RESPONSE_ACCEPTED"
+      },
+      "simulatedIncident": {
+        "reasonCode": "controlled_second_run_response_walkthrough",
+        "accountabilityRole": "incident_commander_role",
+        "timelineSummary": "public_safe_timeline_summary_ref",
+        "resultCode": "FEAT163_INCIDENT_RESPONSE_ACCEPTED",
+        "status": "accepted"
+      },
+      "restrictedEvidenceRefs": [
+        {
+          "refId": "FEAT163-INCIDENT-WALKTHROUGH-REF",
+          "sha256Hash": "87a64d135e6210efb4cd308c517b12b80a3069750906ccb8969d7f5ae1c69a1b",
+          "payloadPublished": false
+        }
+      ],
+      "signoffRoles": [
+        "incident_commander_role",
+        "operations_owner"
+      ]
+    },
+    "postmortem": {
+      "status": "accepted",
+      "resultCode": "FEAT163_POSTMORTEM_ACCEPTED",
+      "publicSummaryRef": "validation/postmortem-summary.json",
+      "findingsCategories": [
+        "no_live_incident",
+        "walkthrough_actions_recorded",
+        "follow_up_refs_recorded"
+      ],
+      "followUpRefs": [
+        "FEAT163-POSTMORTEM-FOLLOWUP-PUBLIC-REF"
+      ],
+      "restrictedEvidenceRefs": [
+        {
+          "refId": "FEAT163-POSTMORTEM-REF",
+          "sha256Hash": "1b2054536d9fbe36077cb23a88d4b9953953130edb84935509b5808cc82bd59c",
+          "payloadPublished": false
+        }
+      ],
+      "signoffRoles": [
+        "postmortem_owner",
+        "operations_owner"
+      ]
+    },
+    "restrictedBoundary": {
+      "status": "accepted",
+      "resultCode": "FEAT163_NO_SECRET_SCAN_ACCEPTED",
+      "publicSummaryRef": "validation/no-secret-scan-result.json",
+      "payloadPublished": false,
+      "restrictedRefsOnly": true,
+      "scannerFamilies": [
+        "credential_marker",
+        "private_url_marker",
+        "raw_log_marker",
+        "support_case_marker",
+        "vulnerability_detail_marker",
+        "custody_payload_marker",
+        "voter_privacy_marker"
+      ],
+      "restrictedEvidenceRefs": [],
+      "signoffRoles": [
+        "public_safety_reviewer"
+      ]
+    }
+  },
+  "restrictedEvidencePolicy": {
+    "payloadPublished": false,
+    "refId": "FEAT163-RESTRICTED-EVIDENCE-INDEX-REF",
+    "allowedPublicFields": [
+      "ids",
+      "timestamps",
+      "hashes",
+      "result_codes",
+      "visibility_markers",
+      "non_claim_wording"
+    ],
+    "restrictedMaterialClasses": [
+      "secret",
+      "credential",
+      "private_key",
+      "token",
+      "raw_log",
+      "private_url",
+      "provider_account_identifier",
+      "support_case_detail",
+      "operator_contact",
+      "incident_payload",
+      "vulnerability_detail",
+      "custody_payload",
+      "voter_data",
+      "restricted_reviewer_payload"
+    ]
+  },
+  "publicSafety": {
+    "noSecretScanRequired": true,
+    "allowPrivatePathStrings": false,
+    "forbiddenMaterialClasses": [
+      "secret",
+      "credential",
+      "private_key",
+      "token",
+      "raw_log",
+      "private_url",
+      "provider_account_identifier",
+      "support_case_detail",
+      "operator_contact",
+      "incident_payload",
+      "vulnerability_detail",
+      "custody_payload",
+      "voter_data",
+      "restricted_reviewer_payload"
+    ]
+  }
+}
